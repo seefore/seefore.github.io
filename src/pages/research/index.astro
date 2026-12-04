@@ -1,5 +1,8 @@
 ---
 import Site from '../../layouts/Site.astro';
+import { Rows } from '../../frame/Rows.tsx';
+import { papers } from '../../papers.ts';
+const rows = papers().map((paper) => ({ to: paper.to, name: paper.title, says: `${paper.says} ${paper.day}.` }));
 ---
 
 <Site title="Research" says="Experiments with seefore on real codebases: what they asked, what came out, and what changed in seefore because of it.">
@@ -8,5 +11,5 @@ import Site from '../../layouts/Site.astro';
     Experiments on real codebases: what catches a fault in a design before it is built, and what only makes noise. Each paper says what was asked, what came out, what it cost, and what
     changed in seefore because of it.
   </p>
-  <p class="site-intro">The first paper is being written.</p>
+  {rows.length > 0 ? <Rows label="Papers" columns={['Paper', 'What it found']} rows={rows} /> : <p class="site-intro">The first paper is being written.</p>}
 </Site>

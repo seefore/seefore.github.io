@@ -4,7 +4,7 @@
 // gives each a plain address. Nothing of it runs in the browser; src/layouts/Site.astro adds the
 // few lines that open the sidebar in a narrow window.
 import type { ReactNode } from 'react';
-import { BookOpen, FlaskConical, House, NotebookText, Play } from 'lucide-react';
+import { ArrowUpRight, BookOpen, FlaskConical, House, NotebookText, Play } from 'lucide-react';
 import { StaticRouter } from 'react-router-dom';
 import { AppFade, AppInset, AppShell, DrawerButton, NavEntry, Navigation, PageMain, Sidebar, SkipLink, TopRow } from '@product/src/ui/parts/frame.tsx';
 
@@ -13,7 +13,10 @@ export type Step = { to: string; title: string };
 
 const nothing = () => undefined;
 
-export function Frame({ path, trail = [], here, children }: { path: string; trail?: readonly Step[]; here?: string; children: ReactNode }) {
+/** Where the product's code is. */
+const CODE = 'https://github.com/seefore/seefore';
+
+export function Frame({ path, version, trail = [], here, children }: { path: string; version: string; trail?: readonly Step[]; here?: string; children: ReactNode }) {
   return (
     <StaticRouter location={path}>
       <AppShell>
@@ -27,6 +30,14 @@ export function Frame({ path, trail = [], here, children }: { path: string; trai
             <NavEntry to="/recipes/" icon={NotebookText} title="Recipes" />
             <NavEntry to="/research/" icon={FlaskConical} title="Research" />
           </Navigation>
+          {/* The foot of the sidebar, over a hairline as the product's way back is: the way to the code, and the version of seefore the site shows. */}
+          <div className="side-back">
+            <a href={CODE} className="nav-link">
+              <ArrowUpRight />
+              <span className="nav-text">GitHub</span>
+            </a>
+            <p className="site-version">seefore {version}</p>
+          </div>
         </Sidebar>
         <AppInset>
           <TopRow>

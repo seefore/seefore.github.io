@@ -1,0 +1,11 @@
+---
+// The page of a text written in Markdown: a guide or a paper. Its head names it, and the crumbs
+// lead back to the list it is in, which its address says.
+import Site from './Site.astro';
+const { frontmatter } = Astro.props;
+const list = Astro.url.pathname.startsWith('/research/') ? { to: '/research/', title: 'Research' } : { to: '/guides/', title: 'Guides' };
+---
+
+<Site title={frontmatter.title} says={frontmatter.says} trail={[list]} here={frontmatter.title} prose>
+  <slot />
+</Site>

@@ -1,0 +1,63 @@
+# Publishes seefore.dev: builds the site from the version of the product that the file
+# product-version names, checks it, and deploys it to GitHub Pages. It runs when a tag is put on
+# this repository, and by hand. It stores no token: the product is public, and is read as anyone
+# reads it.
+name: Publish
+
+on:
+  push:
+    tags: ['*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time, and one that has begun is let finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read which version of the product the site is built from
+        id: product
+        run: echo "commit=$(cut -d' ' -f1 product-version)" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch the product at that version
+        uses: actions/checkout@v7
+        with:
+          repository: seefore/seefore
+          ref: ${{ steps.product.outputs.commit }}
+          path: product-repo
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      # Builds the product's demo and the site, follows every link, and opens every page in Chrome.
+      - run: npm run check
+        env:
+          PRODUCT_REPO: ${{ github.workspace }}/product-repo
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

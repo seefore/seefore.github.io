@@ -13,6 +13,7 @@ import '@product/src/ui/parts/lists.css';
 import '@product/src/ui/parts/frame.css';
 import '../styles/site.css';
 import { Frame } from '../frame/Frame.tsx';
+import { version } from '../command.ts';
 import type { Step } from '../frame/Frame.tsx';
 
 type Props = { title: string; says?: string; trail?: Step[]; here?: string; prose?: boolean; frontmatter?: { title: string; says?: string } };
@@ -29,12 +30,26 @@ const { trail = [], here, prose = false } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title === 'seefore' ? 'seefore' : `${title} · seefore`}</title>
     <meta name="description" content={says} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/atom+xml" title="seefore research" href="/research/feed.xml" />
+    {/* What a shared link shows: the page's own name and line, and one card for the whole site. */}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="seefore" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={says} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL('/card.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta name="twitter:card" content="summary_large_image" />
     {/* The page for an address that has none names no address as its own. */}
     {!Astro.url.pathname.startsWith('/404') && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
   </head>
   <body>
     <div id="root">
-      <Frame path={Astro.url.pathname} trail={trail} here={here}>
+      <Frame path={Astro.url.pathname} version={version()} trail={trail} here={here}>
         {prose ? <div class="prose"><slot /></div> : <slot />}
       </Frame>
     </div>

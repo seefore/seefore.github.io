@@ -24,6 +24,14 @@
   }
 }
 
+/* ---- the foot of the sidebar: the version of seefore the site shows, under the way to the code */
+.site-version {
+  margin: var(--space-3) var(--space-5) 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-quiet);
+}
+
 /* ---- a text to read */
 .prose {
   max-width: var(--reading-width);

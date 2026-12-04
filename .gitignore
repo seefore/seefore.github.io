@@ -4,3 +4,6 @@ dist/
 # The product at the version this site is built from, and the demo built from it: scripts/product.mjs makes both.
 product/
 public/demo/
+public/notices.txt
+# Where the publishing step fetches the product.
+product-repo/

@@ -11,7 +11,8 @@ const say = (...args: string[]): string => execFileSync('node', [COMMAND, ...arg
 export type Verb = { name: string; usage: string; does: string; options: { name: string; says: string }[]; more: string[] };
 
 /** The version the command says it is. */
-export const version = (): string => say('--version').trim().replace(/^seefore /, '');
+let said: string | undefined;
+export const version = (): string => (said ??= say('--version').trim().replace(/^seefore /, ''));
 
 /** Every verb the command's help lists, in its order, each with its own help. */
 export function verbs(): Verb[] {

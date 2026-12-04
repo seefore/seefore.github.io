@@ -1,10 +1,16 @@
 ---
 import Site from '../../layouts/Site.astro';
 import { Rows } from '../../frame/Rows.tsx';
-const rows = [{ to: '/guides/command/', name: 'The command', says: 'Every verb of seefore, with its options, as its own help says them.' }];
+
+// The guides written here, in the order each says, then the reference, which is written from the command's help.
+const written = Object.entries(import.meta.glob<{ frontmatter: { title: string; says: string; order: number } }>('./*.md', { eager: true }))
+  .map(([file, page]) => ({ to: `/guides/${file.slice(2, -3)}/`, name: page.frontmatter.title, says: page.frontmatter.says, order: page.frontmatter.order }))
+  .sort((a, b) => a.order - b.order);
+const rows = [...written, { to: '/guides/command/', name: 'The command', says: 'Every verb of seefore, with its options, as its own help says them.' }];
 ---
 
-<Site title="Guides" says="How to start with seefore, how to write a model and its journeys, and every verb of the command.">
+<Site title="Guides" says="How to start with seefore, what its check is for, and every verb of the command.">
   <h1 class="large-title">Guides</h1>
+  <p class="site-intro">Two guides to follow from first line to last, in this order, and a reference. Each line in them was run on the version of seefore this site is built from.</p>
   <Rows label="Guides" columns={['Guide', 'What it is']} rows={rows} />
 </Site>

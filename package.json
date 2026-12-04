@@ -11,10 +11,14 @@
     "build": "node scripts/product.mjs && ASTRO_TELEMETRY_DISABLED=1 astro build",
     "dev": "node scripts/product.mjs && ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "links": "node scripts/links.mjs",
-    "check": "npm run build && npm run links"
+    "card": "node scripts/card.mjs",
+    "look": "node scripts/look.mjs",
+    "guides": "node scripts/guides.mjs",
+    "check": "npm run build && npm run guides && npm run links && npm run look"
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",
+    "@astrojs/sitemap": "3.7.7",
     "astro": "7.4.14",
     "lucide-react": "0.564.0",
     "react": "19.3.1",
