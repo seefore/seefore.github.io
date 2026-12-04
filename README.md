@@ -47,9 +47,9 @@ The list of papers, the feed and the map of the site take it up by themselves.
 
 ## Publishing
 
-A tag on this repository publishes the site: the Action in `.github/workflows/publish.yml` builds it, checks it and deploys it to GitHub Pages. It stores no token.
+A tag of a version on this repository, as `v0.1.0`, publishes the site: the Action in `.github/workflows/publish.yml` builds it, checks it and deploys it to GitHub Pages. It stores no token.
 
 Two settings of the repository, made once:
 
 - **Pages:** the source is "GitHub Actions".
-- **Environments, `github-pages`:** tags are allowed to deploy.
+- **Environments, `github-pages`:** tags named `v*` are allowed to deploy.

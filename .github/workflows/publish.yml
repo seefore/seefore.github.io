@@ -1,12 +1,12 @@
 # Publishes seefore.dev: builds the site from the version of the product that the file
-# product-version names, checks it, and deploys it to GitHub Pages. It runs when a tag is put on
-# this repository, and by hand. It stores no token: the product is public, and is read as anyone
+# product-version names, checks it, and deploys it to GitHub Pages. It runs when a tag of a
+# version, as v0.1.0, is put on this repository, and by hand. It stores no token: the product is public, and is read as anyone
 # reads it.
 name: Publish
 
 on:
   push:
-    tags: ['*']
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -42,6 +42,14 @@ jobs:
           cache: npm
 
       - run: npm ci --ignore-scripts
+
+      # The checks open the pages in the runner's Chrome. The runner gives Chrome no sandbox of
+      # its kind, so it is started without one: it opens only pages this job has just built.
+      - name: Let the runner's Chrome start
+        run: |
+          printf '#!/bin/sh\nexec google-chrome --no-sandbox "$@"\n' > "$RUNNER_TEMP/chrome"
+          chmod +x "$RUNNER_TEMP/chrome"
+          echo "CHROME=$RUNNER_TEMP/chrome" >> "$GITHUB_ENV"
 
       # Builds the product's demo and the site, follows every link, and opens every page in Chrome.
       - run: npm run check
