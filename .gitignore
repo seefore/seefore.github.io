@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+# The product at the version this site is built from, and the demo built from it: scripts/product.mjs makes both.
+product/
+public/demo/

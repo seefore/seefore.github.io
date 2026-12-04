@@ -1,0 +1,24 @@
+{
+  "name": "seefore-website",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "product": "node scripts/product.mjs",
+    "build": "node scripts/product.mjs && ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "dev": "node scripts/product.mjs && ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "links": "node scripts/links.mjs",
+    "check": "npm run build && npm run links"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.9",
+    "astro": "7.4.14",
+    "lucide-react": "0.564.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.6"
+  }
+}

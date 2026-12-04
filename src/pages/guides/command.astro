@@ -1,0 +1,36 @@
+---
+import Site from '../../layouts/Site.astro';
+import { verbs, version } from '../../command.ts';
+const all = verbs();
+---
+
+<Site title="The command" says="Every verb of the seefore command, with its options, as its own help says them." trail={[{ to: '/guides/', title: 'Guides' }]} here="The command" prose>
+  <h1>The command</h1>
+  <p class="lead">Every verb of <code>seefore</code>, as its own help says it. This page is written from the help of seefore {version()} when the site is built.</p>
+  <p>
+    Each verb finds the model in the folder given with <code>--workdir</code>, else in the current folder when it holds <code>seefore.yaml</code>, else in <code>architecture/</code> in
+    it.
+  </p>
+  {
+    all.map((verb) => (
+      <section>
+        <h2 id={verb.name.replace(/^-+/, '')}>{verb.name}</h2>
+        <p>{verb.does}</p>
+        <pre><code>{verb.usage}</code></pre>
+        {verb.options.length > 0 && (
+          <table>
+            <tbody>
+              {verb.options.map((option) => (
+                <tr>
+                  <td><code>{option.name}</code></td>
+                  <td>{option.says}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {verb.more.map((line) => <p>{line}</p>)}
+      </section>
+    ))
+  }
+</Site>

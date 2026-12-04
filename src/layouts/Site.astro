@@ -1,0 +1,80 @@
+---
+// The page every page of the website is: the product's styles, then the website's, the frame
+// round what the page holds, and the few lines that open the sidebar in a narrow window.
+import '@product/src/ui/parts/fonts.css';
+import '@product/src/ui/parts/theme.css';
+import '@product/src/ui/parts/base.css';
+import '@product/src/ui/parts/buttons.css';
+import '@product/src/ui/parts/titles.css';
+import '@product/src/ui/parts/panels.css';
+import '@product/src/ui/parts/tiles.css';
+import '@product/src/ui/parts/links.css';
+import '@product/src/ui/parts/lists.css';
+import '@product/src/ui/parts/frame.css';
+import '../styles/site.css';
+import { Frame } from '../frame/Frame.tsx';
+import type { Step } from '../frame/Frame.tsx';
+
+type Props = { title: string; says?: string; trail?: Step[]; here?: string; prose?: boolean; frontmatter?: { title: string; says?: string } };
+const { frontmatter } = Astro.props;
+const title = Astro.props.title ?? frontmatter?.title;
+const says = Astro.props.says ?? frontmatter?.says ?? 'C4 software architecture as plain YAML in Git: checked by walking every journey, shown as pages.';
+const { trail = [], here, prose = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'seefore' ? 'seefore' : `${title} · seefore`}</title>
+    <meta name="description" content={says} />
+    {/* The page for an address that has none names no address as its own. */}
+    {!Astro.url.pathname.startsWith('/404') && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+  </head>
+  <body>
+    <div id="root">
+      <Frame path={Astro.url.pathname} trail={trail} here={here}>
+        {prose ? <div class="prose"><slot /></div> : <slot />}
+      </Frame>
+    </div>
+    <script>
+      // The sidebar in a narrow window: the button in the top row opens it over the page, as the
+      // product does. It closes on Escape, on a click beside it, and when the window is wide again.
+      const side = document.getElementById('sidebar');
+      const page = document.querySelector<HTMLElement>('.app-inset');
+      const button = document.querySelector<HTMLButtonElement>('.site-drawer button');
+      const narrow = window.matchMedia('(max-width: 999px)');
+      let scrim: HTMLElement | null = null;
+      const close = (back: boolean) => {
+        if (scrim === null) return;
+        scrim.remove();
+        scrim = null;
+        side?.classList.remove('sidebar-drawer');
+        button?.setAttribute('aria-expanded', 'false');
+        if (page !== null) page.inert = false;
+        if (back) button?.focus();
+      };
+      button?.addEventListener('click', () => {
+        if (side === null || scrim !== null) return;
+        scrim = document.createElement('div');
+        scrim.className = 'sidebar-scrim';
+        scrim.setAttribute('aria-hidden', 'true');
+        scrim.addEventListener('click', () => close(true));
+        side.before(scrim);
+        side.classList.add('sidebar-drawer');
+        button.setAttribute('aria-expanded', 'true');
+        if (page !== null) page.inert = true;
+        (side.querySelector<HTMLElement>('[aria-current]') ?? side.querySelector<HTMLElement>('a[href]'))?.focus();
+      });
+      window.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || scrim === null) return;
+        event.preventDefault();
+        close(true);
+      });
+      narrow.addEventListener('change', () => {
+        if (!narrow.matches) close(false);
+      });
+    </script>
+  </body>
+</html>

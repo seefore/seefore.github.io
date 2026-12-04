@@ -1,0 +1,15 @@
+---
+import Site from '../../layouts/Site.astro';
+import { Rows } from '../../frame/Rows.tsx';
+import { recipes } from '../../recipes.ts';
+const rows = recipes().map((recipe) => ({ to: `/recipes/${recipe.name}/`, name: recipe.title, says: recipe.shows }));
+---
+
+<Site title="Recipes" says="Situations that come up often in a system, each written out in the format of seefore, with what the check says of it.">
+  <h1 class="large-title">Recipes</h1>
+  <p class="site-intro">
+    Situations that come up often, each written out as a whole small model, with what the check must say of it. A recipe adds no rule and no key: it shows a way of writing. The check
+    runs every one of them.
+  </p>
+  <Rows label="Recipes" columns={['Recipe', 'Shows']} rows={rows} />
+</Site>

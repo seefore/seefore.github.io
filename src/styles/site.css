@@ -1,0 +1,180 @@
+/* What the website adds to the product's styles. Every colour, size and space here is a name of
+   the product's theme: the website has none of its own. Three things:
+   - the sidebar folded away in a narrow window, by a rule, where the product does it by script;
+   - a text to read: the product is an application and styles no heading, table or code block of
+     running text, so they are set here, as its own text to read is (panels.css, .panel-text);
+   - the colours of code, by the names Astro gives its parts. */
+
+/* ---- the sidebar in a narrow window: under the width the product folds at (FOLD, 1000) */
+.site-drawer {
+  display: none;
+}
+.site-crumb {
+  display: contents;
+}
+@media (max-width: 999px) {
+  .app-shell .app-inset {
+    margin-left: 0;
+  }
+  .app-shell .desktop-sidebar:not(.sidebar-drawer) {
+    display: none;
+  }
+  .site-drawer {
+    display: contents;
+  }
+}
+
+/* ---- a text to read */
+.prose {
+  max-width: var(--reading-width);
+  padding: 0 var(--space-2);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose h1 {
+  margin: 0 0 var(--space-7);
+  font-size: var(--fs-page-title);
+  line-height: var(--lh-page-title);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.03em;
+  color: var(--text-strong);
+}
+.prose h2 {
+  margin: var(--space-9) 0 var(--space-4);
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+.prose h3 {
+  margin: var(--space-7) 0 var(--space-3);
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose pre,
+.prose table,
+.prose figure {
+  margin: 0 0 var(--space-5);
+}
+.prose ul,
+.prose ol {
+  padding-left: var(--space-7);
+}
+/* The product's lists are rows, and have no marks: a list among words has them. */
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li::marker {
+  color: var(--text-quiet);
+}
+.prose li + li {
+  margin-top: var(--space-2);
+}
+.prose strong {
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+/* A link among words, as the product's .text-link. */
+.prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-faint);
+  text-underline-offset: var(--underline-offset);
+  transition:
+    text-decoration-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+.prose a:hover {
+  color: var(--text-strong);
+  text-decoration-color: currentColor;
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-code);
+}
+.prose :not(pre) > code {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--surface-soft);
+}
+.prose pre {
+  padding: var(--space-5) var(--space-6);
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-panel);
+  line-height: 1.55;
+}
+/* A wide table scrolls by itself, and the page keeps its width. */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.prose th,
+.prose td {
+  padding: var(--space-3) var(--space-5) var(--space-3) 0;
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  font-weight: var(--fw-medium);
+  color: var(--text-quiet);
+}
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-panel);
+}
+.prose hr {
+  margin: var(--space-9) 0;
+  border: 0;
+  border-top: 1px solid var(--border-hairline);
+}
+/* The line under a title that says what the page is. */
+.prose .lead {
+  font-size: var(--fs-section);
+  line-height: 1.6;
+  color: var(--text-body);
+}
+/* The line over a list of pages. */
+.site-intro {
+  max-width: 68ch;
+  margin: 0 0 var(--space-7);
+  padding: 0 var(--space-2);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+/* ---- the colours of code */
+:root {
+  --astro-code-foreground: var(--text-body);
+  --astro-code-background: transparent;
+  --astro-code-token-comment: var(--text-quiet);
+  --astro-code-token-keyword: var(--text-strong);
+  --astro-code-token-function: var(--text-strong);
+  --astro-code-token-constant: var(--text-body);
+  --astro-code-token-parameter: var(--text-body);
+  --astro-code-token-string: var(--text-body);
+  --astro-code-token-string-expression: var(--text-body);
+  --astro-code-token-punctuation: var(--text-quiet);
+  --astro-code-token-link: var(--text-body);
+}

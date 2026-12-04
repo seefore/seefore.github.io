@@ -1,0 +1,10 @@
+---
+import Site from '../../layouts/Site.astro';
+import { Rows } from '../../frame/Rows.tsx';
+const rows = [{ to: '/guides/command/', name: 'The command', says: 'Every verb of seefore, with its options, as its own help says them.' }];
+---
+
+<Site title="Guides" says="How to start with seefore, how to write a model and its journeys, and every verb of the command.">
+  <h1 class="large-title">Guides</h1>
+  <Rows label="Guides" columns={['Guide', 'What it is']} rows={rows} />
+</Site>

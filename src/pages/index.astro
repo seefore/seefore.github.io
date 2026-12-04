@@ -1,0 +1,51 @@
+---
+import Site from '../layouts/Site.astro';
+import still from '../../product/docs/architecture.webp';
+import clip from '../../product/docs/cancel-a-ride.webp';
+---
+
+<Site title="seefore" prose>
+  <h1>C4 software architecture as plain YAML in Git</h1>
+  <p class="lead">Checked by walking every journey, explored as pages on your machine, and optionally written with skills for Claude Code.</p>
+  <p><a href="/demo/">Try the live demo</a> · <a href="https://github.com/seefore/seefore">seefore on GitHub</a> · <a href="/guides/">Guides</a></p>
+  <p>
+    <a href="/demo/"
+      ><img
+        src={still.src}
+        width={still.width}
+        height={still.height}
+        alt="The architecture of City rides as seefore draws it: a rider and a driver, six apps, three stores and three outside services, with the connections between them."
+      /></a
+    >
+  </p>
+
+  <h2>Why seefore</h2>
+  <ul>
+    <li><strong>Versioned with your code.</strong> One YAML file a record, in <code>architecture/</code>. A change to the architecture is read as a diff.</li>
+    <li>
+      <strong>It checks what happens, not only what is drawn.</strong> <code>seefore check</code> walks every result of every scenario and holds each journey to the rules of your team.
+    </li>
+    <li><strong>A page on your machine.</strong> The diagram at three depths, each scenario to step through, the rules, and each proposed change with what it would write.</li>
+    <li><strong>Skills for Claude Code, if you want them.</strong> They write the model from the real code, and say what they assumed.</li>
+  </ul>
+
+  <h2>What the check catches</h2>
+  <p>
+    In the example, a ride app, a rule of the team says that no journey may end with the rider's card still held. Change one line, so that cancelling a ride stops when the payment
+    service does not answer, and the check finds the one journey that ends so:
+  </p>
+  <p>
+    <img
+      src={clip.src}
+      width={clip.width}
+      height={clip.height}
+      alt="The scenario Cancel a ride followed step by step: the payment service does not answer, and the journey ends with the hold still on the card, which breaks a rule."
+    />
+  </p>
+
+  <h2>Start</h2>
+  <pre><code>git clone https://github.com/seefore/seefore.git && cd seefore
+npm install && npm run build && npm link
+seefore --server --workdir=examples/city-rides</code></pre>
+  <p>Then <a href="/guides/">the guides</a> lead on.</p>
+</Site>

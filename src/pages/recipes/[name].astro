@@ -1,0 +1,18 @@
+---
+import Site from '../../layouts/Site.astro';
+import { recipes } from '../../recipes.ts';
+
+export function getStaticPaths() {
+  const pages = import.meta.glob<{ Content: any }>('../../../product/recipes/*.md', { eager: true });
+  return recipes().map((recipe) => {
+    const page = pages[`../../../product/recipes/${recipe.name}.md`];
+    if (page === undefined) throw new Error(`The product lists the recipe ${recipe.name}, and has no file of it.`);
+    return { params: { name: recipe.name }, props: { recipe, Content: page.Content } };
+  });
+}
+const { recipe, Content } = Astro.props;
+---
+
+<Site title={recipe.title} says={recipe.shows} trail={[{ to: '/recipes/', title: 'Recipes' }]} here={recipe.title} prose>
+  <Content />
+</Site>
