@@ -32,13 +32,13 @@ seefore check --workdir=examples/city-rides
 The check ends with these lines:
 
 ```text
-93 records read. No problem. 3 for information.
+95 records read. No problem. 3 for information.
 Open changes: 1, each laid over the model alone and held with it.
 4 scenarios walked.
 4 rules: 4 hold.
 ```
 
-- **93 records read.** Each record is one YAML file: a person, an app, a store, a connection, a flow, a scenario, a rule.
+- **95 records read.** Each record is one YAML file: a person, an app, a store, a connection, a flow, a scenario, a rule.
 - **3 for information.** Three scenarios start in the middle of a ride, from facts they assume. The check tells you so; nothing is wrong.
 - **Open changes: 1.** The example holds one proposed change. The check holds it too, as the model it would make.
 - **4 scenarios walked.** The check follows every journey of each scenario, result by result.
@@ -51,7 +51,7 @@ seefore --server --workdir=examples/city-rides
 ```
 
 ```text
-seefore: 93 records read from examples/city-rides
+seefore: 95 records read from examples/city-rides
 seefore: 3 problems; run "seefore check" to list them
 seefore: http://127.0.0.1:4400
 ```

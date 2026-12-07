@@ -31,15 +31,15 @@ import clip from '../../product/docs/cancel-a-ride.webp';
 
   <h2>What the check catches</h2>
   <p>
-    In the example, a ride app, a rule of the team says that no journey may end with the rider's card still held. Change one line, so that cancelling a ride stops when the payment
-    service does not answer, and the check finds the one journey that ends so:
+    In the example, a ride app, a rule of the team says that no journey may end with the rider's card still held. Change one line, so that cancelling a ride stops once the payment
+    service has answered none of the tries to release the hold, and the check finds the one journey that ends so:
   </p>
   <p>
     <img
       src={clip.src}
       width={clip.width}
       height={clip.height}
-      alt="The scenario Cancel a ride followed step by step: the payment service does not answer, and the journey ends with the hold still on the card, which breaks a rule."
+      alt="The scenario Cancel a ride followed step by step: the payment service answers none of the tries to release the hold, and the journey ends with the hold still on the card, which breaks a rule."
     />
   </p>
 
