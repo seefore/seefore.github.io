@@ -1,31 +1,29 @@
 ---
 layout: ../../layouts/Text.astro
-title: From a clone to the diagram
-says: Install seefore from a clone, check the example model, and open it as a page. Then start a model of your own.
+title: From nothing to the diagram
+says: Install seefore, check the example model, and open it as a page. Then start a model of your own.
 order: 1
 ---
 
-# From a clone to the diagram
+# From nothing to the diagram
 
 This guide takes you from nothing to the example model open in your browser, and then starts a model of your own. You need Git and Node.js 24 or later.
 
 ## 1. Get seefore
 
 ```sh
-git clone https://github.com/seefore/seefore.git
-cd seefore
-npm install
-npm run build
-npm link
+npm install -g seefore
 ```
 
-`npm run build` builds the page that the command serves. `npm link` puts the command `seefore` on your path; it runs from this clone, so keep the folder.
+This puts the command `seefore` on your path. `seefore --version` says which seefore you have.
 
 ## 2. Check the example
 
-The repository holds one whole model in `examples/city-rides`: a made-up ride app, where a rider asks for a ride, a driver takes it, and the fare is held on the card and then charged.
+seefore's repository holds one whole model in `examples/city-rides`: a made-up ride app, where a rider asks for a ride, a driver takes it, and the fare is held on the card and then charged. Get the repository, and check the model:
 
 ```sh
+git clone https://github.com/seefore/seefore.git
+cd seefore
 seefore check --workdir=examples/city-rides
 ```
 
