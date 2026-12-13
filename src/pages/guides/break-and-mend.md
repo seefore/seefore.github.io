@@ -22,12 +22,12 @@ This folder holds `seefore.yaml`, so the commands below need no `--workdir`.
 
 ## 2. The rule
 
-The team of the ride app holds one thing about money. It is the file `rules/rule-no-hold-left.yaml`:
+The team keeps its rule for card holds in `rules/rule-no-hold-left.yaml`.
 
 ```yaml
 kind: end
 name: No journey ends with the card still held, unless the ride is matched or started, or a later try is to charge or release it.
-description: A hold that nobody charges or releases keeps the rider's money back for days. A hold left to a later try is charged or released then, and one that has expired keeps nothing back.
+description: A hold that nobody charges or releases keeps the rider's money back for days. When a charge or release gets no answer, Billing marks it for another try. An expired hold keeps nothing back.
 must:
   - data-hold:
       status:
@@ -44,11 +44,11 @@ must:
         - started
 ```
 
-A rule of the kind `end` is about how a journey may end. This one says: at every ending, the hold is not there, or was charged, released or refused, or has expired, or is left to a later try; or the ride is still going on.
+An `end` rule checks the facts at the end of each journey. Here, Billing can leave the fare marked `held` only while the ride is `matched` or `started`. If a release goes unanswered after cancellation, Billing must mark it `release-due` so it can try again.
 
 ## 3. Break a journey
 
-Open `scenarios/scenario-cancel-a-ride.yaml`. Where the hold is released, the scenario asks the payment service again when it does not answer. Once the tries are used up it goes on to the next step, which leaves the release to a later try:
+Open `scenarios/scenario-cancel-a-ride.yaml` and find `flow-release-hold`. Billing tries again when the Payment service gives no answer. Once the tries are used up, `exhausted: next` leads to the step that marks the release for another try.
 
 ```yaml
   - flow: flow-release-hold
@@ -72,7 +72,7 @@ And add that ending under `ends`, above `too-late`:
 
 ```yaml
   hold-left:
-    name: The ride is cancelled, but the hold stays on the card.
+    name: The ride is cancelled. Billing still shows the fare as held.
 ```
 
 It is the kind of shortcut that looks harmless in a design: the ride is cancelled either way.
@@ -91,13 +91,13 @@ scenarios/scenario-cancel-a-ride.yaml:65:5: error: A journey of `scenario-cancel
 and, at its end:
 
 ```text
-95 records read. 1 error, 1 warning. 3 for information.
+95 records read. 1 error, 1 warning. 4 for information.
 4 rules: 3 hold, 1 broken.
 ```
 
-The check walked the scenario and found the one journey that ends with the card still held. It names the file and the line, the rule, and a way to mend it. It ends with 1, so a build can fail on it.
+The check found one journey where the ride is cancelled and Billing still shows the fare as held. Without an answer from the Payment service, Billing cannot tell whether the bank released the hold. The command exits with 1, so a build can fail on this rule.
 
-The warning is the other half of the shortcut: the step after the release, `flow-release-later`, is now entered by no journey.
+The warning says that no journey reaches `flow-release-later` anymore. Three informational notes describe the starting assumptions. The fourth explains that `hold-left` has no `require` or `unchanged` check of its own. The team's rule still catches the problem.
 
 ## 5. See it on the page
 
@@ -106,7 +106,7 @@ seefore --server
 ```
 
 - **Rules** now carries a red dot, and the rule says which scenario breaks it.
-- Open **Features**, then "Cancel a ride", and follow the journey. At "Release the hold on the card", take "No answer from the Payment service": the step is tried again. Then take "The tries are used up". The journey ends at "The ride is cancelled, but the hold stays on the card.", and the page says that it breaks the rule.
+- Open **Features**, then "Cancel a ride", and start with a matched ride. At "Release the hold on the card", choose "No answer from the Payment service". On the next try, choose "The tries are used up". The page shows the broken rule and the ending "The ride is cancelled. Billing still shows the fare as held."
 
 Leave the server running, or stop it with Ctrl+C.
 
@@ -119,7 +119,7 @@ seefore list changes
 ```
 
 ```text
-changes/change-late-cancel-fee  Charge a fee when a rider cancels late  the corrector: 7 open  43dce992
+changes/change-late-cancel-fee  Charge a fee when a rider cancels late  the corrector: 7 open  7f76e0e0
 ```
 
 The line says that the change has a review, that seven of its points are open, and that the next step is with whoever corrects the change.
@@ -131,7 +131,7 @@ On the page, open **Changes**, then the change. Its pages are in the sidebar:
 - **Scenarios**: the journeys it touches, as they would be.
 - **Review**: the points a review found, each with what it is about.
 
-This change rewrites the steps of "Cancel a ride". In the model as it would be, at every ending the hold is released or charged, has expired, or is left to a later try, so the rule holds again.
+This change rewrites the steps of "Cancel a ride". If the Payment service never answers, Billing marks the fee or release for another try. A ride that has already started keeps its hold because it is too late to cancel. The rule holds again.
 
 ## 7. Apply it
 

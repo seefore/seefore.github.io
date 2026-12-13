@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { withFault } from '../product/scripts/example.ts';
-import { readTexts } from '../product/src/server/files.ts';
+import { readFolder, readTexts } from '../product/src/server/files.ts';
 
 const here = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const COMMAND = here('product/bin/seefore.js');
@@ -40,6 +40,7 @@ const served = (cwd, ...args) =>
 
 const work = mkdtempSync(join(tmpdir(), 'seefore-guides-'));
 const said = [];
+let holdLeft;
 try {
   // ---- the first guide: check the example, open it, start a model
   const clone = join(work, 'seefore');
@@ -56,6 +57,8 @@ try {
     mkdirSync(dirname(join(rides, file.path)), { recursive: true });
     writeFileSync(join(rides, file.path), file.text);
   }
+  const broken = await readFolder(rides);
+  holdLeft = broken.records.find((record) => record.id === 'scenario-cancel-a-ride').fields.ends['hold-left'].name;
   said.push(say(rides, 'check'), say(rides, 'list', 'changes'), say(rides, 'apply', 'change-late-cancel-fee'), say(rides, 'check'));
 } finally {
   rmSync(work, { recursive: true, force: true });
@@ -75,11 +78,14 @@ for (const guide of ['start', 'break-and-mend']) {
       if (!lines.has(line)) wrong.push(`${guide}: ${line}`);
     }
   }
-  // And the rule the second guide shows is the example's own file.
-  if (guide === 'break-and-mend' && !text.includes(readFileSync(here('product/examples/city-rides/rules/rule-no-hold-left.yaml'), 'utf8'))) wrong.push(`${guide}: the rule it shows is not the example's file`);
+  if (guide === 'break-and-mend') {
+    if (!text.includes(readFileSync(here('product/examples/city-rides/rules/rule-no-hold-left.yaml'), 'utf8'))) wrong.push(`${guide}: the rule it shows is not the example's file`);
+    if (!text.includes(`  hold-left:\n    name: ${holdLeft}\n`)) wrong.push(`${guide}: the YAML must name the ending "${holdLeft}"`);
+    if (!text.includes(`"${holdLeft}"`)) wrong.push(`${guide}: the walkthrough must quote "${holdLeft}"`);
+  }
 }
-console.log(`${quoted} lines the guides quote from the command, each said by it again.`);
+console.log(`Checked ${quoted} lines of command output, the rule and both copies of the ending.`);
 if (wrong.length > 0) {
-  console.error(`\n${wrong.length} the command does not say now:\n${wrong.map((each) => `  ${each}`).join('\n')}`);
+  console.error(`\nFound ${wrong.length} mismatches between the guides and the product.\n${wrong.map((each) => `  ${each}`).join('\n')}`);
   process.exit(1);
 }

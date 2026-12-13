@@ -8,8 +8,8 @@ const all = verbs();
   <h1>The command</h1>
   <p class="lead">Every verb of <code>seefore</code>, as its own help says it. This page is written from the help of seefore {version()} when the site is built.</p>
   <p>
-    Each verb finds the model in the folder given with <code>--workdir</code>, else in the current folder when it holds <code>seefore.yaml</code>, else in <code>architecture/</code> in
-    it.
+    Use <code>--workdir</code> to choose a model folder. Without it, commands that read a model look for <code>seefore.yaml</code> in the current folder and then in its <code>architecture/</code> subfolder.
+    They repeat that search in each parent folder up to the repository root.
   </p>
   {
     all.map((verb) => (
