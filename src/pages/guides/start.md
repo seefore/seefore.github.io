@@ -19,7 +19,7 @@ This puts the command `seefore` on your path. `seefore --version` says which see
 
 ## 2. Check the example
 
-seefore's repository holds one whole model in `examples/city-rides`: a made-up ride app, where a rider asks for a ride, a driver takes it, and the fare is held on the card and then charged. Get the repository, and check the model:
+The repository includes a complete model of a ride app in `examples/city-rides`. Follow a ride from the rider's request to the driver's pickup and see what happens when Billing tries to charge the fare. Get the repository and check the model.
 
 ```sh
 git clone https://github.com/seefore/seefore.git
